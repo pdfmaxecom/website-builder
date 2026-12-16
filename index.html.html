@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Max Gerritsen bouwt websites voor bedrijven die meer klanten willen aantrekken en bezoekers langer willen boeien. Bekijk projecten en neem contact op.">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:title" content="Max Gerritsen — Websites die klanten aantrekken">
+  <meta property="og:description" content="Websites voor bedrijven die meer klanten willen aantrekken en bezoekers langer willen boeien.">
+  <!-- TODO: Vervang de demo-URL door je eigen domein en voeg eventueel een OG-afbeelding toe. -->
+  <meta property="og:url" content="https://voorbeeld.nl/">
+  <title>Max Gerritsen — Websites die klanten aantrekken</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231a5c4b'/%3E%3Cpath d='M18 45V19h7l14 17V19h7v26h-7L25 28v17z' fill='%23f7f7f2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Max Gerritsen",
+    "jobTitle": "Webdesigner en developer",
+    "url": "https://voorbeeld.nl/",
+    "email": "mailto:maxgerritsen@gmail.com",
+    "sameAs": ["https://www.linkedin.com/in/max-gerritsen24/"]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #f7f7f2;
+      --surface: #fff;
+      --surface-soft: #eeefe8;
+      --ink: #202b27;
+      --muted: #64716c;
+      --line: #dfe3dc;
+      --brand: #1a5c4b;
+      --brand-hover: #124637;
+      --brand-ink: #fff;
+      --logo-bg: #8fd5b5;
+      --logo-ink: #14201c;
+      --accent: #e8b66d;
+      --shadow: 0 16px 42px rgb(34 53 45 / 8%);
+      --radius: 1.25rem;
+      --content: 72rem;
+      --space-section: clamp(5rem, 9vw, 8rem);
+      --font-body: "DM Sans", sans-serif;
+      --font-display: "Manrope", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #151c19;
+        --surface: #1d2722;
+        --surface-soft: #252f2a;
+        --ink: #edf2ed;
+        --muted: #b0bcb5;
+        --line: #34413a;
+        --brand: #91d3b3;
+        --brand-hover: #b2e3c9;
+        --brand-ink: #14251d;
+        --logo-bg: #8fd5b5;
+        --logo-ink: #14201c;
+        --accent: #e9bd7a;
+        --shadow: 0 16px 42px rgb(0 0 0 / 22%);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 400 1rem/1.7 var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    button, input, textarea { font: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .container { width: min(var(--content), calc(100% - 2.5rem)); margin-inline: auto; }
+    .skip-link {
+      position: fixed; z-index: 20; top: .75rem; left: .75rem;
+      padding: .7rem 1rem; border-radius: .5rem; background: var(--brand);
+      color: var(--brand-ink); transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header {
+      position: sticky; z-index: 10; top: 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+      background: color-mix(in srgb, var(--page) 88%, transparent);
+      backdrop-filter: blur(16px);
+    }
+    .nav-wrap { min-height: 4.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .logo { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; font: 800 1rem var(--font-display); letter-spacing: -.04em; }
+    .logo-mark { display: grid; width: 2rem; aspect-ratio: 1; place-items: center; border-radius: .65rem; background: var(--logo-bg); color: var(--logo-ink); }
+    .logo-mark svg { width: 100%; height: 100%; }
+    .nav-links { display: flex; align-items: center; gap: clamp(.75rem, 2.4vw, 2rem); margin: 0; padding: 0; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a[aria-current="location"] { color: var(--brand); }
+    .nav-links .nav-contact { padding: .58rem .95rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
+    .nav-links .nav-contact:hover { border-color: var(--brand); color: var(--brand); }
+    .hero { position: relative; overflow: hidden; padding-block: clamp(5.5rem, 12vw, 10rem) var(--space-section); }
+    .hero::after {
+      position: absolute; z-index: -1; top: 4%; right: -9rem; width: min(45vw, 35rem); aspect-ratio: 1;
+      border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 23%, transparent), transparent 68%);
+      content: "";
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 1.25rem; color: var(--brand); font-size: .82rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .eyebrow::before { width: 1.5rem; height: 2px; background: var(--accent); content: ""; }
+    h1, h2, h3 { margin-top: 0; font-family: var(--font-display); letter-spacing: -.055em; line-height: 1.12; }
+    h1 { max-width: 58rem; margin-bottom: 1.4rem; font-size: clamp(2.7rem, 7.3vw, 6.1rem); }
+    h1 span { color: var(--brand); }
+    .hero-copy { max-width: 40rem; margin: 0; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
+    .button { display: inline-flex; min-height: 3.2rem; align-items: center; justify-content: center; gap: .65rem; padding: .8rem 1.2rem; border: 1px solid transparent; border-radius: 999px; font-size: .95rem; font-weight: 700; text-decoration: none; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--brand); color: var(--brand-ink); }
+    .button-primary:hover { background: var(--brand-hover); }
+    .button-secondary { border-color: var(--line); background: var(--surface); color: var(--ink); }
+    .button-secondary:hover { border-color: var(--brand); color: var(--brand); }
+    .hero-note { display: flex; align-items: center; gap: .65rem; margin-top: 3.5rem; color: var(--muted); font-size: .88rem; }
+    .status-dot { width: .55rem; height: .55rem; border-radius: 50%; background: #54a77c; box-shadow: 0 0 0 4px color-mix(in srgb, #54a77c 16%, transparent); }
+    .section { padding-block: var(--space-section); }
+    .section-heading { max-width: 43rem; margin-bottom: 2.75rem; }
+    .section-heading h2 { margin-bottom: .85rem; font-size: clamp(2rem, 4vw, 3.5rem); }
+    .section-heading > p:last-child { margin: 0; color: var(--muted); }
+    .about-grid { display: grid; align-items: center; gap: clamp(2rem, 6vw, 5rem); }
+    .about-copy p { color: var(--muted); }
+    .about-copy p:first-of-type { color: var(--ink); font-size: 1.15rem; }
+    .portrait {
+      position: relative; display: grid; min-height: 19rem; overflow: hidden; place-items: center;
+      border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.4);
+      background: radial-gradient(ellipse at 50% 35%, #f8d7a5 0 15%, transparent 15.5%),
+        radial-gradient(ellipse at 50% 84%, #316957 0 30%, transparent 30.5%),
+        linear-gradient(145deg, #dce8dc, #f3e5cf 58%, #e8c994);
+      box-shadow: var(--shadow);
+    }
+    .portrait::before { position: absolute; top: 13%; left: 12%; width: 5rem; aspect-ratio: 1; border: 1px solid rgb(255 255 255 / 55%); border-radius: 50%; content: ""; }
+    .portrait-label { position: absolute; right: 1rem; bottom: 1rem; padding: .5rem .75rem; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: .78rem; }
+    .services { background: var(--surface-soft); }
+    .card-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .service-card { min-height: 15rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transition: transform .25s ease, box-shadow .25s ease; }
+    .service-card:hover, .project-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .card-icon { display: grid; width: 2.8rem; aspect-ratio: 1; place-items: center; margin-bottom: 1.5rem; border-radius: .9rem; background: var(--surface-soft); color: var(--brand); }
+    .card-icon svg { width: 1.35rem; height: 1.35rem; }
+    .service-card h3, .project-card h3 { margin-bottom: .55rem; font-size: 1.2rem; letter-spacing: -.035em; }
+    .service-card p, .project-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .project-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    .project-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+    .project-art { position: relative; display: grid; min-height: 13rem; overflow: hidden; place-items: center; background: var(--art-bg, linear-gradient(135deg, #dce8dc, #d5c7a6)); }
+    .project-art::before { position: absolute; width: 72%; height: 75%; border: 8px solid rgb(255 255 255 / 72%); border-bottom-width: 14px; border-radius: .7rem; background: linear-gradient(150deg, rgb(255 255 255 / 90%) 0 22%, transparent 22%), linear-gradient(0deg, color-mix(in srgb, var(--art-accent) 18%, white), white); box-shadow: 0 15px 25px rgb(33 45 39 / 15%); content: ""; transform: rotate(-4deg); }
+    .project-art::after { position: absolute; right: 12%; bottom: 17%; width: 22%; height: 31%; border-radius: 50% 50% 6px 6px; background: var(--art-accent); content: ""; opacity: .65; }
+    .project-art span { position: relative; z-index: 1; padding: .35rem .65rem; border-radius: 999px; background: var(--art-accent); color: #fff; font: 700 .66rem var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
+    .art-cafe { --art-bg: linear-gradient(135deg, #eac7a4, #f2e3cf); --art-accent: #a55337; }
+    .art-studio { --art-bg: linear-gradient(135deg, #d5e6df, #b9d1c7); --art-accent: #427867; }
+    .art-coach { --art-bg: linear-gradient(135deg, #e4d7ed, #e8d8c8); --art-accent: #7b6395; }
+    .project-content { padding: 1.25rem 1.4rem 1.5rem; }
+    .project-type { display: block; margin-bottom: .55rem; color: var(--brand); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .contact { background: var(--surface-soft); }
+    .contact-grid { display: grid; gap: 2.5rem; }
+    .contact-details { display: grid; gap: 1rem; margin-top: 2rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: .9rem; }
+    .contact-item .card-icon { flex: 0 0 auto; margin: 0; background: var(--surface); }
+    .contact-item strong { display: block; font-size: .9rem; }
+    .contact-item a, .contact-item span { color: var(--muted); font-size: .92rem; text-decoration-color: var(--line); text-underline-offset: .2em; }
+    .contact-item a:hover { color: var(--brand); }
+    .contact-form { display: grid; gap: 1rem; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .field { display: grid; gap: .45rem; }
+    .field label { font-size: .88rem; font-weight: 700; }
+    .field input, .field textarea { width: 100%; border: 1px solid var(--line); border-radius: .7rem; background: var(--page); color: var(--ink); padding: .82rem .9rem; }
+    .field textarea { min-height: 8rem; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: .8; }
+    .form-note, .form-status { margin: 0; color: var(--muted); font-size: .8rem; }
+    .form-status:empty { display: none; }
+    .site-footer { padding-block: 1.5rem; border-top: 1px solid var(--line); }
+    .footer-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; }
+    .footer-wrap p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .social-links { display: flex; gap: 1.2rem; }
+    .social-links a { color: var(--muted); font-size: .85rem; font-weight: 600; text-decoration: none; }
+    .social-links a:hover { color: var(--brand); }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    @media (min-width: 42rem) {
+      .about-grid { grid-template-columns: 1fr .85fr; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-card:last-child { grid-column: 1 / -1; }
+      .contact-grid { grid-template-columns: .9fr 1.1fr; align-items: start; }
+    }
+    @media (min-width: 62rem) {
+      .card-grid { grid-template-columns: repeat(4, 1fr); }
+      .project-grid { grid-template-columns: repeat(3, 1fr); }
+      .project-card:last-child { grid-column: auto; }
+      .project-art { min-height: 15rem; }
+    }
+    @media (max-width: 34rem) {
+      .container { width: min(var(--content), calc(100% - 1.5rem)); }
+      .nav-wrap { min-height: 4.25rem; flex-wrap: wrap; padding-block: .6rem; }
+      .logo { font-size: .9rem; }
+      .nav-links { gap: .72rem; }
+      .nav-links a { font-size: .76rem; }
+      .nav-links .nav-contact { padding: .35rem .55rem; }
+      .hero { padding-top: 4.5rem; }
+      .hero-note { margin-top: 2.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ga naar de inhoud</a>
+  <header class="site-header">
+    <nav class="container nav-wrap" aria-label="Hoofdnavigatie">
+      <a class="logo" href="#top" aria-label="Max Gerritsen, naar de startpagina">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 16 6.5 24 14 32M34 16l7.5 8-7.5 8M19 32V17l5 7 5-7v15" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Max Gerritsen</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#over-mij">Over mij</a></li>
+        <li><a href="#diensten">Diensten</a></li>
+        <li><a href="#werk">Werk</a></li>
+        <li><a class="nav-contact" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <p class="eyebrow">Webdesign & ontwikkeling</p>
+      <h1 id="hero-title">Ik bouw websites die <span>meer klanten aantrekken</span> en bezoekers boeien.</h1>
+      <p class="hero-copy">Een sterke website maakt meteen duidelijk wat je doet, wekt vertrouwen en houdt bezoekers geïnteresseerd. Ik help bedrijven met een doordacht ontwerp en techniek die van bezoekers klanten maakt.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#contact">Neem contact op <span aria-hidden="true">→</span></a>
+        <a class="button button-secondary" href="#werk">Bekijk mijn werk</a>
+      </div>
+      <p class="hero-note"><span class="status-dot" aria-hidden="true"></span>Persoonlijk contact, van eerste idee tot oplevering</p>
+    </section>
+
+    <section class="section container" id="over-mij" aria-labelledby="about-title">
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <div class="section-heading">
+            <p class="eyebrow">Over mij</p>
+            <h2 id="about-title">Persoonlijk contact. Werk dat resultaat geeft.</h2>
+          </div>
+          <!-- TODO: Vervang deze introductie door je eigen verhaal en ervaring. -->
+          <p>Hoi, ik ben Max — freelance webdesigner en developer. Ik help bedrijven aan websites die meer klanten aantrekken en bezoekers langer laten blijven.</p>
+          <p>Ik combineer helder ontwerp met praktische techniek en een sterke prijs-kwaliteitverhouding. Klanten zijn tevreden over het resultaat én over wat ze ervoor terugkrijgen.</p>
+          <p>Je hebt rechtstreeks contact met mij, van het eerste idee tot de laatste puntjes op de i. Geen ingewikkeld jargon, wel een website die bij jouw bedrijf past.</p>
+        </div>
+        <!-- TODO: Vervang dit CSS-portret door een echte foto met beschrijvende alt-tekst. -->
+        <div class="portrait reveal" role="img" aria-label="Illustratieve placeholder voor een portretfoto">
+          <span class="portrait-label">Jouw foto hier</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="diensten" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Diensten</p>
+          <h2 id="services-title">Alles voor een sterke online basis.</h2>
+          <p>Van eerste schets tot een website die klaar is voor de volgende stap van je bedrijf.</p>
+        </div>
+        <div class="card-grid">
+          <article class="service-card reveal">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
+            <h3>Website ontwerp</h3><p>Een herkenbaar ontwerp dat jouw verhaal vertelt en bezoekers richting actie helpt.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg></span>
+            <h3>Webontwikkeling</h3><p>Een snelle, toegankelijke website die op mobiel net zo goed werkt als op desktop.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3m0 12v3M4.6 4.6l2.1 2.1m10.6 10.6 2.1 2.1M3 12h3m12 0h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg></span>
+            <h3>Onderhoud & support</h3><p>Updates, kleine aanpassingen en een vertrouwd aanspreekpunt als je hulp nodig hebt.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M8 11l2 2 3.5-4"/></svg></span>
+            <h3>SEO-basis</h3><p>Een solide technische basis en duidelijke pagina’s die zoekmachines goed begrijpen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="werk" aria-labelledby="work-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Geselecteerd werk</p>
+        <h2 id="work-title">Werk dat voor je bedrijf werkt.</h2>
+        <p>Een paar voorbeelden van digitale projecten waaraan ik heb gewerkt.</p>
+      </div>
+      <div class="project-grid">
+        <!-- TODO: Voeg waar mogelijk live links en concrete projectresultaten toe. -->
+        <article class="project-card reveal">
+          <div class="project-art art-studio" role="img" aria-label="Abstracte preview van het PostPilot AI-dashboard"><span>PostPilot AI</span></div>
+          <div class="project-content"><span class="project-type">AI-content · Webapp</span><h3>PostPilot AI</h3><p>Een helder dashboard om content te plannen, recente publicaties te bekijken en prestaties te volgen.</p></div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-art art-coach" role="img" aria-label="Abstracte preview van de Reset Mode-productpagina"><span>Reset Mode</span></div>
+          <div class="project-content"><span class="project-type">Digitaal product · Website</span><h3>Reset Mode</h3><p>Een productpagina voor een 30-daagse discipline-uitdaging, beschikbaar in het Nederlands en Engels.</p></div>
+        </article>
+        <a class="project-card reveal" href="https://www.linkedin.com/in/max-gerritsen24/" target="_blank" rel="noopener noreferrer" aria-label="Bekijk meer voorbeelden op LinkedIn">
+          <div class="project-art art-cafe" role="img" aria-label="Illustratie met verwijzing naar meer projecten"><span>Meer werk</span></div>
+          <div class="project-content"><span class="project-type">Meer voorbeelden</span><h3>Bekijk mijn LinkedIn</h3><p>Ontdek meer van mijn werk en projecten op mijn profiel. <span aria-hidden="true">→</span></p></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <div class="section-heading">
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">Vertel me over jouw plannen.</h2>
+            <p>Een vraag of al een concreet idee? Stuur me een bericht. Ik laat binnen twee werkdagen van me horen.</p>
+          </div>
+          <div class="contact-details">
+            <!-- TODO: Vervang e-mailadres, telefoonnummer en profiel-links door je eigen gegevens. -->
+            <div class="contact-item"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><div><strong>E-mail</strong><a href="mailto:maxgerritsen@gmail.com">maxgerritsen@gmail.com</a></div></div>
+            <div class="contact-item"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h3l2 5-2 1.5a15 15 0 0 0 4.5 4.5L16 12l5 2v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 6c0-1.7.7-3 2-3Z"/></svg></span><div><strong>Telefoon</strong><a href="tel:+31612345678">06 1234 5678</a></div></div>
+            <div class="contact-item"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 8.3a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM3.5 10h3.4v10H3.5zm5.5 0h3.3v1.4h.1a3.6 3.6 0 0 1 3.2-1.7c3.4 0 4 2.2 4 5V20h-3.4v-4.7c0-1.1 0-2.5-1.6-2.5s-1.9 1.2-1.9 2.4V20H9z"/></svg></span><div><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/max-gerritsen24/" target="_blank" rel="noopener noreferrer">linkedin.com/in/max-gerritsen24</a></div></div>
+            <div class="contact-item"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.7 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.3.8 1 .8 2v3c0 .3.2.6.8.5A11.1 11.1 0 0 0 12 .9Z"/></svg></span><div><strong>GitHub</strong><a href="https://github.com/voorbeeld" target="_blank" rel="noopener noreferrer">github.com/voorbeeld</a></div></div>
+          </div>
+        </div>
+        <!-- Mailto-fallback: vervang het e-mailadres in het script hieronder, of koppel een formulierdienst. -->
+        <form class="contact-form reveal" id="contact-form" action="mailto:maxgerritsen@gmail.com" method="post" enctype="text/plain">
+          <div class="field"><label for="name">Naam</label><input id="name" name="naam" autocomplete="name" placeholder="Hoe mag ik je noemen?" required minlength="2"></div>
+          <div class="field"><label for="email">E-mailadres</label><input id="email" name="email" type="email" autocomplete="email" placeholder="jij@bedrijf.nl" required></div>
+          <div class="field"><label for="message">Waar kan ik je mee helpen?</label><textarea id="message" name="bericht" placeholder="Vertel kort iets over je idee of vraag..." required minlength="10"></textarea></div>
+          <button class="button button-primary" type="submit">Verstuur bericht <span aria-hidden="true">→</span></button>
+          <p class="form-note">Je gegevens gebruik ik alleen om op je bericht te reageren.</p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>© <span id="year">2026</span> Max Gerritsen. Met aandacht gemaakt.</p>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/max-gerritsen24/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/voorbeeld" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // Reveal content as it enters the viewport; keep it visible when motion is reduced.
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+    }
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    const form = document.querySelector("#contact-form");
+    const formStatus = document.querySelector("#form-status");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      formStatus.textContent = "";
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const subject = encodeURIComponent(`Bericht via de website van Max Gerritsen — ${data.get("naam")}`);
+      const body = encodeURIComponent(
+        `Naam: ${data.get("naam")}\nE-mail: ${data.get("email")}\n\n${data.get("bericht")}`
+      );
+      window.location.href = `mailto:maxgerritsen@gmail.com?subject=${subject}&body=${body}`;
+      formStatus.textContent = "Je e-mailprogramma wordt geopend met je bericht. Bedankt voor je interesse!";
+    });
+  </script>
+</body>
+</html>
